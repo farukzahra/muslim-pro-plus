@@ -1,5 +1,7 @@
 package com.farukzahra.muslimplus.ui.screens.quran
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,6 +35,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -66,6 +69,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -172,6 +176,7 @@ fun QuranReaderScreen(
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
     val palette = paletteFor(theme)
     val scale = font.scale
 
@@ -328,6 +333,11 @@ fun QuranReaderScreen(
                         palette = palette,
                         scale = scale,
                         onToggleBookmark = { viewModel.toggleBookmark(verse) },
+                        onShare = {
+                            viewModel.verseShare(verse)?.let { (subject, message) ->
+                                shareText(context, subject, message)
+                            }
+                        },
                         onToggleAudio = { viewModel.onVerseAudio(verse) },
                         layer = { layerMode -> viewModel.layer(layerMode, verse) },
                     )
@@ -348,6 +358,11 @@ fun QuranReaderScreen(
                 scale = scale,
                 onVerseVisible = viewModel::onVerseVisible,
                 onToggleBookmark = viewModel::toggleBookmark,
+                onShare = { verse ->
+                    viewModel.verseShare(verse)?.let { (subject, message) ->
+                        shareText(context, subject, message)
+                    }
+                },
                 onToggleAudio = viewModel::onVerseAudio,
                 layer = viewModel::layer,
                 modifier = Modifier
@@ -391,6 +406,20 @@ fun QuranReaderScreen(
     }
 }
 
+/**
+ * Abre a folha de compartilhamento do sistema com o verso em texto puro. O
+ * proprio sistema oferece copiar, enviar para qualquer app (inclusive o
+ * ChatGPT) e salvar em notas.
+ */
+private fun shareText(context: Context, subject: String, message: String) {
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_SUBJECT, subject)
+        putExtra(Intent.EXTRA_TEXT, message)
+    }
+    context.startActivity(Intent.createChooser(send, context.getString(R.string.quran_share)))
+}
+
 /** Mantém a tela ligada só enquanto o leitor está na frente. */
 @Composable
 private fun KeepScreenOn(enabled: Boolean) {
@@ -430,6 +459,7 @@ private fun VersePager(
     scale: Float,
     onVerseVisible: (Verse) -> Unit,
     onToggleBookmark: (Verse) -> Unit,
+    onShare: (Verse) -> Unit,
     onToggleAudio: (Verse) -> Unit,
     layer: (String, Verse) -> String?,
     modifier: Modifier = Modifier,
@@ -480,6 +510,7 @@ private fun VersePager(
                     palette = palette,
                     scale = scale,
                     onToggleBookmark = { onToggleBookmark(verse) },
+                    onShare = { onShare(verse) },
                     onToggleAudio = { onToggleAudio(verse) },
                     layer = { layerMode -> layer(layerMode, verse) },
                 )
@@ -975,6 +1006,7 @@ private fun VerseBlock(
     palette: ReaderPalette,
     scale: Float,
     onToggleBookmark: () -> Unit,
+    onShare: () -> Unit,
     onToggleAudio: () -> Unit,
     layer: (String) -> String?,
 ) {
@@ -1060,13 +1092,27 @@ private fun VerseBlock(
                 }
             }
             Spacer(Modifier.width(4.dp))
-            IconButton(onClick = onToggleBookmark) {
+            IconButton(
+                onClick = onToggleBookmark,
+                modifier = Modifier.testTag("verse_bookmark"),
+            ) {
                 Icon(
                     imageVector = if (bookmarked) BookmarkFilled else BookmarkOutline,
                     contentDescription = stringResource(
                         if (bookmarked) R.string.quran_bookmark_remove else R.string.quran_bookmark_add,
                     ),
                     tint = if (bookmarked) palette.accent else palette.muted,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            IconButton(
+                onClick = onShare,
+                modifier = Modifier.testTag("verse_share"),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Share,
+                    contentDescription = stringResource(R.string.quran_share),
+                    tint = palette.muted,
                     modifier = Modifier.size(20.dp),
                 )
             }

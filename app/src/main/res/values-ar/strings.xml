@@ -203,6 +203,7 @@
     <string name="quran_continue_position">سورة %1$s · الآية %2$d</string>
     <string name="quran_bookmark_add">إضافة علامة مرجعية</string>
     <string name="quran_bookmark_remove">إزالة العلامة المرجعية</string>
+    <string name="quran_share">مشاركة الآية</string>
     <string name="quran_bookmarks_count">%1$d علامات مرجعية في هذه السورة</string>
     <string name="quran_search_suras">السور</string>
     <string name="quran_search_verses">الآيات</string>

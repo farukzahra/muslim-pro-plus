@@ -9,6 +9,7 @@ import com.farukzahra.muslimplus.quran.ContinueReading
 import com.farukzahra.muslimplus.quran.Surah
 import com.farukzahra.muslimplus.quran.Verse
 import com.farukzahra.muslimplus.quran.VerseRef
+import com.farukzahra.muslimplus.quran.VerseShare
 import com.farukzahra.muslimplus.quran.audio.QuranAudioController
 import com.farukzahra.muslimplus.quran.audio.QuranAudioLibrary
 import com.farukzahra.muslimplus.quran.audio.QuranReciters
@@ -202,6 +203,26 @@ class QuranReaderViewModel(
     }
 
     /**
+     * Texto do compartilhamento do verso. Usa o arabe e a traducao que esta na
+     * tela, para o texto enviado ser o mesmo que o usuario esta lendo.
+     */
+    fun verseShare(verse: Verse): Pair<String, String>? {
+        val surah = _state.value?.surah ?: return null
+        val visible = modes.value
+        val translation = SHARE_TRANSLATIONS.firstNotNullOfOrNull { mode ->
+            if (mode in visible) layer(mode, verse) else null
+        }
+        val message = VerseShare.message(
+            surahName = surah.nameLatin,
+            surah = verse.surah,
+            ayah = verse.ayah,
+            arabic = verse.text,
+            translation = translation,
+        )
+        return VerseShare.subject(surah.nameLatin, verse.surah, verse.ayah) to message
+    }
+
+    /**
      * Play/pause do verso. Mesmo verso -> alterna; outro verso -> monta a fila
      * da sura inteira comecando nele (o ExoPlayer avanca sozinho no fim).
      */
@@ -295,5 +316,8 @@ class QuranReaderViewModel(
 
     private companion object {
         const val LAST_READ_DEBOUNCE_MS = 1_000L
+
+        /** Ordem de preferencia da traducao no compartilhamento. */
+        val SHARE_TRANSLATIONS = listOf("pt-BR", "en")
     }
 }
