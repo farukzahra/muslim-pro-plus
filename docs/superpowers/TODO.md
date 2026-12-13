@@ -1,6 +1,6 @@
 # Muslim Plus — funcionalidades a avaliar
 
-Atualizado em 23/10/2026.
+Atualizado em 13/12/2026.
 
 ## Como trabalhar esta lista
 
@@ -80,6 +80,7 @@ de prioridade aprovada. Os agrupamentos não são milestones prometidos.
 | Q09 | Manter a tela ligada durante leitura | Sem configuração equivalente; perguntar se vamos fazer |
 | Q10 | Tajwid colorido | Ausente; perguntar se vamos fazer |
 | Q11 | Escolha de escrita/fonte árabe, como IndoPak | Sem seletor equivalente; perguntar se vamos fazer |
+| Q12 | Tela/atalho dos marcadores | Ausente: hoje só contadores por sura e total; perguntado em 13/12/2026, aguardando autorização |
 | D01 | Tasbih / contador de dhikr | Ausente; perguntar se vamos fazer |
 | D02 | Biblioteca de Duas / súplicas | Ausente; perguntar se vamos fazer |
 | D03 | Rastreador de práticas religiosas | Ausente; perguntar se vamos fazer e definir o que rastrear |
@@ -186,6 +187,14 @@ Instagram.
 
 Decisões de 03/11/2026: alarme completo e repetição por dia entraram na 1.4.0;
 o comparativo só depois do recurso existir; a conta @muslimplus.app.br fica como está.
+
+## Compartilhar verso — implementado em 13/12/2026
+
+Pedido do usuário: um terceiro botão ao lado do marcador, com o ícone de
+compartilhar, no leitor de surata. Feito: árabe + tradução visível + referência
++ link do app em `ACTION_SEND`; a folha do sistema oferece copiar e qualquer
+app, inclusive ChatGPT. Texto isolado em `VerseShare` (teste JVM) e E2E do
+botão/posição/intent no Pixel 6. Instalado local; publicação não solicitada.
 
 ## Ícones da barra inferior — 04/11/2026
 
