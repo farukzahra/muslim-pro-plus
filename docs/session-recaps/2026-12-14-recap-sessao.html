@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Recap — Muslim Plus — 14/12/2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #071820;
+      --bg-card: #0e1b26;
+      --bg-soft: #13232f;
+      --primary: #2fb98a;
+      --secondary: #7fb5b0;
+      --gold: #d9b25f;
+      --ink: #e9eef4;
+      --muted: #9fb0c2;
+      --border: #223444;
+      --border-strong: #35516a;
+      --radius: 22px;
+      --radius-sm: 16px;
+      --serif: "Literata", "Iowan Old Style", Georgia, serif;
+      --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 8% -12%, rgba(47,185,138,.16), transparent 70%),
+        radial-gradient(760px 480px at 108% 2%, rgba(217,178,95,.08), transparent 70%),
+        var(--bg-page);
+      font: 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(880px, calc(100% - 2.2rem)); margin-inline: auto; padding: 3.2rem 0 4rem; }
+    .eyebrow {
+      margin: 0 0 .55rem;
+      color: var(--primary);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    header { margin-bottom: 1.1rem; }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+      line-height: 1.06;
+      letter-spacing: -.02em;
+    }
+    h1 span { color: var(--primary); }
+    .lede { max-width: 62ch; margin: .8rem 0 0; color: var(--muted); font-size: 1rem; }
+    .stats { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .chip {
+      padding: .32rem .68rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 500;
+    }
+    .chip strong { color: var(--ink); font-weight: 600; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 1.7rem 0 2.4rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: linear-gradient(160deg, rgba(19,35,47,.9), rgba(14,27,38,.92));
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .5rem .85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: .8rem;
+      text-decoration: none;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .pill:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+    h2 { margin: 0 0 .45rem; font-family: var(--serif); font-size: 1.28rem; letter-spacing: -.01em; }
+    .topics { display: grid; gap: .85rem; }
+    .topics-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .15rem; }
+    .topics-head h2 { margin: 0; font-size: 1.5rem; }
+    .label {
+      display: block;
+      margin-bottom: .18rem;
+      color: var(--gold);
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .topic p { margin: 0 0 .55rem; color: var(--muted); font-size: .92rem; }
+    .topic p:last-child { margin-bottom: 0; }
+    .topic code {
+      padding: .05rem .3rem;
+      border-radius: 5px;
+      background: rgba(47,185,138,.12);
+      color: var(--secondary);
+      font-size: .82em;
+    }
+    .pending {
+      margin-top: 2.4rem;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid rgba(217,178,95,.35);
+      border-radius: var(--radius);
+      background: linear-gradient(150deg, rgba(217,178,95,.10), rgba(14,27,38,.9));
+    }
+    .pending h2 { color: var(--gold); font-size: 1.35rem; }
+    .pending ol { margin: .7rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+    .pending li { margin: .35rem 0; }
+    .pending strong { color: var(--ink); }
+    footer { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .74rem; }
+
+    /* topic seen */
+    .topics-hint { margin: 0 0 0.25rem; font-size: 0.8125rem; color: var(--muted); }
+    .topic {
+      position: relative;
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.25rem 1.15rem 1.35rem;
+      border-left: 3px solid var(--primary);
+      transition: opacity 0.2s ease, filter 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .topic:hover:not(.topic--seen) { border-color: var(--border-strong); transform: translateY(-1px); }
+    .topic:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+    .topic--seen { opacity: 0.52; filter: saturate(0.65); border-left-color: var(--muted); }
+    .topic--seen::after {
+      content: "Visto";
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.15);
+      pointer-events: none;
+    }
+    .chip--progress { border-color: var(--border-strong); color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) {
+      .topic { transition: none; }
+      .topic:hover:not(.topic--seen) { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">Muslim Plus · sessão do agente · 14/12/2026</p>
+    <header>
+      <h1>Compartilhar, marcadores<br>e <span>Analytics no site</span></h1>
+      <p class="lede">Recap do que foi pedido e do que foi entregue nesta sessão: duas tarefas no app Android, revisão do site em produção e a nova propriedade de Google Analytics.</p>
+      <ul class="stats">
+        <li class="chip"><strong>6</strong> temas</li>
+        <li class="chip"><strong>2</strong> commits no app</li>
+        <li class="chip"><strong>1</strong> commit no site</li>
+        <li class="chip"><strong>E2E</strong> verdes no Pixel6</li>
+        <li class="chip chip--progress" data-recap-progress hidden>0/0 vistos</li>
+      </ul>
+    </header>
+
+    <section class="links" aria-label="Links entregues">
+      <a class="pill" href="https://muslimplus.com.br/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Site em produção</a>
+      <a class="pill" href="https://play.google.com/store/apps/details?id=com.farukzahra.muslimplus" target="_blank" rel="noopener">App no Google Play</a>
+      <a class="pill" href="https://github.com/farukzahra/muslim-pro-plus" target="_blank" rel="noopener">Repo do app</a>
+      <a class="pill" href="https://github.com/farukzahra/muslim-plus-site" target="_blank" rel="noopener">Repo do site (privado)</a>
+    </section>
+
+    <div class="topics-head">
+      <h2>Temas da sessão</h2>
+    </div>
+    <p class="topics-hint">Clique em um card para marcar como visto.</p>
+
+    <div class="topics">
+      <article class="topic" data-topic-id="compartilhar-versiculo">
+        <h2>Compartilhar versículo no leitor</h2>
+        <p><span class="label">Pedido</span>Um terceiro botão ao lado do marcador, com ícone de compartilhar, na tela de leitura da surata; enviar para qualquer app ou copiar.</p>
+        <p><span class="label">Entregue</span>Ícone depois do marcador, nos modos Lista e Página. O texto monta árabe + tradução visível + referência (<code>Al-Fatihah 1:1</code>) + link e abre a folha do sistema, que já oferece copiar e apps como ChatGPT. Lógica em <code>VerseShare</code> (teste JVM) e E2E no Pixel6. Commit <code>f36b706</code>.</p>
+      </article>
+
+      <article class="topic" data-topic-id="duvida-bookmark">
+        <h2>Para que serve o bookmark</h2>
+        <p><span class="label">Pedido</span>Entender o que o marcador faz e onde ver o que foi marcado.</p>
+        <p><span class="label">Entregue</span>Diagnóstico: ele salvava o versículo e só alimentava contadores (selo por sura e total no Progresso), sem tela para abrir. A lacuna virou o item Q12 do backlog e foi resolvida nesta mesma sessão.</p>
+      </article>
+
+      <article class="topic" data-topic-id="google-analytics">
+        <h2>Google Analytics no site</h2>
+        <p><span class="label">Pedido</span>Colocar GA no <code>muslimplus.com.br</code>, checar o cofre e criar o projeto se faltasse.</p>
+        <p><span class="label">Entregue</span>Conta e propriedade GA4 <strong>Muslim Plus</strong> criadas (São Paulo, BRL), fluxo Web e Measurement ID próprio. Tag <code>gtag</code> só na landing. Credenciais e IDs documentados no cofre, fora do Git; tabela de segredos atualizada.</p>
+      </article>
+
+      <article class="topic" data-topic-id="site-producao">
+        <h2>Revisão do site e novas telas</h2>
+        <p><span class="label">Pedido</span>Revisar features e screenshots do site e atualizar o que estivesse velho.</p>
+        <p><span class="label">Entregue</span>Repo local sincronizado com produção antes de mexer. Novas capturas reais (Hoje, leitor com os três botões, Qibla) em São Paulo, textos de recursos atualizados, aviso de Analytics na privacidade e seção nova nos três idiomas. Deploy na VPS e verificação HTTP 200 em todas as páginas.</p>
+      </article>
+
+      <article class="topic" data-topic-id="meus-marcadores">
+        <h2>Tela “Meus marcadores”</h2>
+        <p><span class="label">Pedido</span>Autorização para fazer o Q12: lista dos versículos marcados com atalho no Progresso.</p>
+        <p><span class="label">Entregue</span>Ícone com contador ao lado da busca e botão no Progresso. A tela lista em ordem de sura/verso com prévia em árabe, abre o leitor no ponto e remove pelo marcador. Estado vazio explicativo, strings nos três idiomas, spec/plano e testes. Commit <code>c90ffe2</code>.</p>
+      </article>
+
+      <article class="topic" data-topic-id="verificacao-entrega">
+        <h2>Verificação e entrega</h2>
+        <p><span class="label">Pedido</span>“Sobe tudo que tem que subir para produção” e deixar para conferir depois.</p>
+        <p><span class="label">Entregue</span><code>test</code>, <code>lint</code> e E2E verdes; <code>install-local</code> confirmou o APK novo no Pixel6 (<code>OK emulator-5554</code>). Site publicado e repositórios do app e do site com push feito. O app segue em 1.6.0 local; a publicação no Play ficou pendente de escolha de trilha.</p>
+      </article>
+    </div>
+
+    <section class="pending">
+      <h2>Pendências</h2>
+      <ol>
+        <li><strong>Publicar o app no Play:</strong> decidir entre trilha interna (recomendado para testar) ou produção. Exige bump de versão, AAB assinado e notas nos três idiomas.</li>
+        <li><strong>Conferir o GA:</strong> os primeiros dados da landing podem levar de minutos a 48 h para aparecer nos relatórios.</li>
+      </ol>
+    </section>
+
+    <footer>Gerado por /recap · Muslim Plus · 14/12/2026</footer>
+  </div>
+
+  <script>
+    (function initRecapTopicSeen() {
+      const storageKey = (id) => `recap-seen:${location.pathname}:${id}`
+
+      const cards = Array.from(document.querySelectorAll('.topic[data-topic-id]'))
+      const counter = document.querySelector('[data-recap-progress]')
+
+      function updateCounter() {
+        if (!counter) return
+        const seen = cards.filter((c) => c.classList.contains('topic--seen')).length
+        counter.textContent = `${seen}/${cards.length} vistos`
+        counter.hidden = cards.length === 0
+      }
+
+      function setSeen(card, seen) {
+        const id = card.dataset.topicId
+        if (!id) return
+        card.classList.toggle('topic--seen', seen)
+        card.setAttribute('aria-pressed', seen ? 'true' : 'false')
+        if (seen) localStorage.setItem(storageKey(id), '1')
+        else localStorage.removeItem(storageKey(id))
+        updateCounter()
+      }
+
+      cards.forEach((card) => {
+        const id = card.dataset.topicId
+        if (localStorage.getItem(storageKey(id)) === '1') {
+          card.classList.add('topic--seen')
+        }
+        card.setAttribute('role', 'button')
+        card.setAttribute('tabindex', '0')
+        card.setAttribute('aria-pressed', card.classList.contains('topic--seen') ? 'true' : 'false')
+        card.setAttribute('aria-label', `${card.querySelector('h2')?.textContent ?? 'Tópico'} — marcar como visto`)
+
+        function toggle() {
+          setSeen(card, !card.classList.contains('topic--seen'))
+        }
+
+        card.addEventListener('click', toggle)
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            toggle()
+          }
+        })
+      })
+
+      updateCounter()
+    })()
+  </script>
+</body>
+</html>
