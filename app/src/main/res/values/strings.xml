@@ -205,6 +205,8 @@
     <string name="quran_bookmark_remove">Remove bookmark</string>
     <string name="quran_share">Share verse</string>
     <string name="quran_bookmarks_count">%1$d bookmarks in this surah</string>
+    <string name="quran_bookmarks_title">My bookmarks</string>
+    <string name="quran_bookmarks_empty">No verse bookmarked yet. Tap the bookmark icon on any verse in the reader.</string>
     <string name="quran_search_suras">Surahs</string>
     <string name="quran_search_verses">Verses</string>
     <string name="quran_search_no_verses">No verse found.</string>

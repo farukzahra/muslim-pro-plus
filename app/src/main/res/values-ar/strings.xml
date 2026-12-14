@@ -205,6 +205,8 @@
     <string name="quran_bookmark_remove">إزالة العلامة المرجعية</string>
     <string name="quran_share">مشاركة الآية</string>
     <string name="quran_bookmarks_count">%1$d علامات مرجعية في هذه السورة</string>
+    <string name="quran_bookmarks_title">علاماتي المرجعية</string>
+    <string name="quran_bookmarks_empty">لا توجد آيات محفوظة بعد. اضغط على أيقونة العلامة عند أي آية في القارئ.</string>
     <string name="quran_search_suras">السور</string>
     <string name="quran_search_verses">الآيات</string>
     <string name="quran_search_no_verses">لم يتم العثور على آية.</string>

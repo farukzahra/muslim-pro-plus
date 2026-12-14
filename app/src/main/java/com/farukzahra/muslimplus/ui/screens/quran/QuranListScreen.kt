@@ -19,10 +19,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -74,6 +77,7 @@ private enum class QuranTab(val labelRes: Int, val tag: String) {
 fun QuranListScreen(
     onOpenSurah: (Int) -> Unit,
     onOpenVerse: (Int, Int) -> Unit,
+    onOpenBookmarks: () -> Unit,
     viewModel: QuranViewModel = viewModel(),
 ) {
     val setupDone by viewModel.setupDone.collectAsState()
@@ -86,6 +90,7 @@ fun QuranListScreen(
         true -> QuranTabs(
             onOpenSurah = onOpenSurah,
             onOpenVerse = onOpenVerse,
+            onOpenBookmarks = onOpenBookmarks,
             viewModel = viewModel,
         )
     }
@@ -95,6 +100,7 @@ fun QuranListScreen(
 private fun QuranTabs(
     onOpenSurah: (Int) -> Unit,
     onOpenVerse: (Int, Int) -> Unit,
+    onOpenBookmarks: () -> Unit,
     viewModel: QuranViewModel,
 ) {
     var tab by rememberSaveable { mutableStateOf(QuranTab.READ) }
@@ -122,10 +128,12 @@ private fun QuranTabs(
             QuranTab.READ -> ReadTab(
                 onOpenSurah = onOpenSurah,
                 onOpenVerse = onOpenVerse,
+                onOpenBookmarks = onOpenBookmarks,
                 viewModel = viewModel,
             )
             QuranTab.PROGRESS -> ProgressTab(
                 onOpenSurah = onOpenSurah,
+                onOpenBookmarks = onOpenBookmarks,
                 viewModel = viewModel,
             )
         }
@@ -136,12 +144,14 @@ private fun QuranTabs(
 private fun ReadTab(
     onOpenSurah: (Int) -> Unit,
     onOpenVerse: (Int, Int) -> Unit,
+    onOpenBookmarks: () -> Unit,
     viewModel: QuranViewModel,
 ) {
     val state by viewModel.state.collectAsState()
     val catalog by viewModel.catalog.collectAsState()
     val continueRef by viewModel.continueRef.collectAsState()
     val bookmarkCounts by viewModel.bookmarkCounts.collectAsState()
+    val bookmarkTotal by viewModel.bookmarkTotal.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
 
     // O texto sobrevive a rotacao/recriacao; o ViewModel precisa da mesma consulta.
@@ -155,18 +165,45 @@ private fun ReadTab(
     val continueSurah = ref?.let { last -> catalog.firstOrNull { it.id == last.surah } }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = {
-                query = it
-                viewModel.setQuery(it)
-            },
-            label = { Text(stringResource(R.string.quran_search)) },
-            singleLine = true,
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-        )
+                .padding(start = 16.dp, end = 8.dp, top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = {
+                    query = it
+                    viewModel.setQuery(it)
+                },
+                label = { Text(stringResource(R.string.quran_search)) },
+                singleLine = true,
+                modifier = Modifier.weight(1f),
+            )
+            IconButton(
+                onClick = onOpenBookmarks,
+                modifier = Modifier.testTag("open_bookmarks"),
+            ) {
+                BadgedBox(
+                    badge = {
+                        if (bookmarkTotal > 0) {
+                            Badge { Text(bookmarkTotal.toString()) }
+                        }
+                    },
+                ) {
+                    Icon(
+                        imageVector = BookmarkFilled,
+                        contentDescription = stringResource(R.string.quran_bookmarks_title),
+                        tint = if (bookmarkTotal > 0) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                }
+            }
+        }
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             // Durante a busca o card sai da frente do resultado.
             if (state.isEmptyQuery && ref != null && continueSurah != null) {
@@ -248,7 +285,11 @@ private fun ReadTab(
  * leitura, último ponto e total de marcadores.
  */
 @Composable
-private fun ProgressTab(onOpenSurah: (Int) -> Unit, viewModel: QuranViewModel) {
+private fun ProgressTab(
+    onOpenSurah: (Int) -> Unit,
+    onOpenBookmarks: () -> Unit,
+    viewModel: QuranViewModel,
+) {
     val minutes by viewModel.readingMinutesToday.collectAsState()
     val streak by viewModel.readingStreak.collectAsState()
     val goal by viewModel.goalMinutes.collectAsState()
@@ -353,12 +394,14 @@ private fun ProgressTab(onOpenSurah: (Int) -> Unit, viewModel: QuranViewModel) {
             )
         }
 
-        Text(
-            text = stringResource(R.string.quran_progress_bookmarks, bookmarks),
-            style = MaterialTheme.typography.bodyMedium,
-            color = scheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 16.dp),
-        )
+        TextButton(
+            onClick = onOpenBookmarks,
+            modifier = Modifier
+                .padding(top = 8.dp)
+                .testTag("quran_progress_bookmarks"),
+        ) {
+            Text(stringResource(R.string.quran_progress_bookmarks, bookmarks))
+        }
 
         TextButton(
             onClick = { showGoal = true },

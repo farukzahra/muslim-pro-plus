@@ -80,7 +80,7 @@ de prioridade aprovada. Os agrupamentos não são milestones prometidos.
 | Q09 | Manter a tela ligada durante leitura | Sem configuração equivalente; perguntar se vamos fazer |
 | Q10 | Tajwid colorido | Ausente; perguntar se vamos fazer |
 | Q11 | Escolha de escrita/fonte árabe, como IndoPak | Sem seletor equivalente; perguntar se vamos fazer |
-| Q12 | Tela/atalho dos marcadores | Ausente: hoje só contadores por sura e total; perguntado em 13/12/2026, aguardando autorização |
+| Q12 | Tela/atalho dos marcadores | Implementado em 14/12/2026: ícone ao lado da busca e botão no Progresso abrem "Meus marcadores"; toque abre o leitor, marcador remove; teste JVM e E2E |
 | D01 | Tasbih / contador de dhikr | Ausente; perguntar se vamos fazer |
 | D02 | Biblioteca de Duas / súplicas | Ausente; perguntar se vamos fazer |
 | D03 | Rastreador de práticas religiosas | Ausente; perguntar se vamos fazer e definir o que rastrear |

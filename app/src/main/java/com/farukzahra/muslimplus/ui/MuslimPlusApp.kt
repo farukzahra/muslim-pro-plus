@@ -69,6 +69,7 @@ const val ABOUT_ROUTE = "settings/about"
 
 /** Leitor do Alcorao; `ayah` e opcional e 0 significa "continuar da ultima leitura". */
 const val QURAN_READER_ROUTE = "quran/{surah}?ayah={ayah}"
+const val BOOKMARKS_ROUTE = "bookmarks"
 private const val NO_AYAH = 0
 
 /** Rota do leitor. Sem [ayah] a tela abre na ultima leitura daquela sura. */
@@ -181,6 +182,7 @@ fun MuslimPlusApp(
                             onOpenVerse = { surah, ayah ->
                                 navController.navigate(quranReaderRoute(surah, ayah))
                             },
+                            onOpenBookmarks = { navController.navigate(BOOKMARKS_ROUTE) },
                         )
                         Tab.QIBLA -> QiblaScreen()
                         Tab.MORE -> MoreScreen(
@@ -248,6 +250,14 @@ fun MuslimPlusApp(
                 ),
             ) {
                 QuranReaderScreen(onBack = { navController.popBackStack() }, onAudioSettings = { navController.navigate(AUDIO_STORAGE_ROUTE) })
+            }
+            composable(BOOKMARKS_ROUTE) {
+                com.farukzahra.muslimplus.ui.screens.quran.BookmarksScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenVerse = { surah, ayah ->
+                        navController.navigate(quranReaderRoute(surah, ayah))
+                    },
+                )
             }
         }
     }

@@ -205,6 +205,8 @@
     <string name="quran_bookmark_remove">Remover marcador</string>
     <string name="quran_share">Compartilhar versículo</string>
     <string name="quran_bookmarks_count">%1$d marcadores nesta sura</string>
+    <string name="quran_bookmarks_title">Meus marcadores</string>
+    <string name="quran_bookmarks_empty">Nenhum versículo marcado ainda. Toque no marcador em qualquer versículo do leitor.</string>
     <string name="quran_search_suras">Suras</string>
     <string name="quran_search_verses">Versículos</string>
     <string name="quran_search_no_verses">Nenhum versículo encontrado.</string>
