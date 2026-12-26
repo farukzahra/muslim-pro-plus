@@ -1,10 +1,9 @@
 package com.farukzahra.muslimplus.quran
 
-import com.farukzahra.muslimplus.AppLinks
-
 /**
- * Monta o texto de compartilhamento de um verso: arabe, traducao que esta na
- * tela e a referencia com o link do app. Fica fora da composicao para poder ser
+ * Monta o texto de compartilhamento de um verso: todas as camadas visiveis na
+ * tela (arabe, transliteracao e traducoes), na ordem em que aparecem, mais a
+ * referencia e a assinatura do app. Fica fora da composicao para poder ser
  * testado na JVM sem emulador.
  */
 object VerseShare {
@@ -15,12 +14,13 @@ object VerseShare {
         surahName: String,
         surah: Int,
         ayah: Int,
-        arabic: String,
-        translation: String?,
-    ): String {
-        val body = translation?.takeIf { it.isNotBlank() }
-            ?.let { "$arabic\n\n$it" }
-            ?: arabic
-        return "$body\n\n${subject(surahName, surah, ayah)}\n${AppLinks.PLAY_URL}"
+        layers: List<String>,
+        promo: String,
+    ): String = buildString {
+        layers.map { it.trim() }.filter { it.isNotEmpty() }.forEach { layer ->
+            append(layer).append("\n\n")
+        }
+        append(subject(surahName, surah, ayah)).append('\n')
+        append(promo.trim())
     }
 }

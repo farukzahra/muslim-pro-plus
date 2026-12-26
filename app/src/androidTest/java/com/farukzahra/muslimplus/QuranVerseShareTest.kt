@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -26,9 +27,11 @@ class QuranVerseShareTest {
 
     @Test
     fun shareButtonSitsNextToBookmarkAndSendsTheVerse() {
+        val originalModes = runBlocking { ServiceLocator.settings.quranModes.first() }
         runBlocking {
             ServiceLocator.settings.setOnboardingDone()
             ServiceLocator.settings.setQuranSetupDone()
+            ServiceLocator.settings.setQuranModes(setOf("ar", "translit", "pt-BR"))
             // Fixa o inicio do leitor em 1:1 para nao depender de outra sessao.
             ServiceLocator.readerState.saveLastRead(1, 1)
         }
@@ -71,13 +74,18 @@ class QuranVerseShareTest {
             assertEquals(Intent.ACTION_SEND, send.action)
             assertEquals("text/plain", send.type)
             val text = send.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
+            val translit = requireNotNull(ServiceLocator.quran.layer("translit", "1:1"))
+            val translation = requireNotNull(ServiceLocator.quran.layer("pt-BR", "1:1"))
             assertTrue(text.contains(firstVerse))
+            assertTrue(text.contains(translit))
+            assertTrue(text.contains(translation))
             assertTrue(text.contains("Al-Fatihah 1:1"))
-            assertTrue(text.contains(AppLinks.PLAY_URL))
+            assertTrue(text.contains(context.getString(R.string.share_message, AppLinks.PLAY_URL)))
         } finally {
             instrumentation.removeMonitor(monitor)
             instrumentation.uiAutomation
                 .performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+            runBlocking { ServiceLocator.settings.setQuranModes(originalModes) }
         }
     }
 }

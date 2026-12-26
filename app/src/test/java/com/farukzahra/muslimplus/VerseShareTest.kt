@@ -6,46 +6,54 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VerseShareTest {
+    private val promo = "Muslim Plus — orações e Alcorão offline.\n${AppLinks.PLAY_URL}"
+
     @Test
-    fun messageHasArabicTranslationReferenceAndLink() {
+    fun messageKeepsAllVisibleLayersInOrderAndAddsPromo() {
         val text = VerseShare.message(
             surahName = "Al-Baqarah",
             surah = 2,
             ayah = 255,
-            arabic = "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ",
-            translation = "Allah, there is no deity except Him.",
-        )
-        assertTrue(text.startsWith("اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ"))
-        assertTrue(text.contains("Allah, there is no deity except Him."))
-        assertTrue(text.contains("Al-Baqarah 2:255"))
-        assertTrue(text.contains(AppLinks.PLAY_URL))
-    }
-
-    @Test
-    fun messageWithoutTranslationKeepsArabicAndReference() {
-        val text = VerseShare.message(
-            surahName = "Al-Fatihah",
-            surah = 1,
-            ayah = 1,
-            arabic = "بِسْمِ اللَّهِ",
-            translation = null,
+            layers = listOf(
+                "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ",
+                "Allahu la ilaha illa huwa",
+                "Allah, there is no deity except Him.",
+            ),
+            promo = promo,
         )
         assertEquals(
-            "بِسْمِ اللَّهِ\n\nAl-Fatihah 1:1\n${AppLinks.PLAY_URL}",
+            "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ\n\n" +
+                "Allahu la ilaha illa huwa\n\n" +
+                "Allah, there is no deity except Him.\n\n" +
+                "Al-Baqarah 2:255\n" +
+                promo,
             text,
         )
     }
 
     @Test
-    fun blankTranslationIsOmitted() {
+    fun blankLayersAreDropped() {
         val text = VerseShare.message(
             surahName = "Al-Fatihah",
             surah = 1,
-            ayah = 2,
-            arabic = "الْحَمْدُ",
-            translation = "   ",
+            ayah = 1,
+            layers = listOf("بِسْمِ اللَّهِ", "   ", ""),
+            promo = promo,
         )
-        assertEquals("الْحَمْدُ\n\nAl-Fatihah 1:2\n${AppLinks.PLAY_URL}", text)
+        assertEquals("بِسْمِ اللَّهِ\n\nAl-Fatihah 1:1\n$promo", text)
+    }
+
+    @Test
+    fun messageAlwaysCarriesReferenceAndPlayLink() {
+        val text = VerseShare.message(
+            surahName = "An-Nas",
+            surah = 114,
+            ayah = 6,
+            layers = listOf("مِنَ الْجِنَّةِ وَالنَّاسِ"),
+            promo = promo,
+        )
+        assertTrue(text.contains("An-Nas 114:6"))
+        assertTrue(text.contains(AppLinks.PLAY_URL))
     }
 
     @Test
