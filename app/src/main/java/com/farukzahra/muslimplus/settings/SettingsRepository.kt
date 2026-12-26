@@ -54,6 +54,7 @@ class SettingsRepository(
     private val readerFontKey = stringPreferencesKey("reader_font")
     private val readerModeKey = stringPreferencesKey("reader_mode")
     private val readerKeepScreenOnKey = booleanPreferencesKey("reader_keep_screen_on")
+    private val quranContinueSurahKey = booleanPreferencesKey("quran_continue_surah")
     private val quranSpeedKey = stringPreferencesKey("quran_speed")
 
     /**
@@ -131,6 +132,10 @@ class SettingsRepository(
 
     val readerKeepScreenOn: Flow<Boolean> =
         context.dataStore.data.map { it[readerKeepScreenOnKey] ?: false }
+
+    /** Ao terminar a surata, segue para a proxima. Desligado por padrao. */
+    val quranContinueSurah: Flow<Boolean> =
+        context.dataStore.data.map { it[quranContinueSurahKey] ?: false }
 
     val quranSpeed: Flow<Float> =
         context.dataStore.data.map { preferences ->
@@ -257,6 +262,10 @@ class SettingsRepository(
 
     suspend fun setReaderKeepScreenOn(value: Boolean) {
         context.dataStore.edit { it[readerKeepScreenOnKey] = value }
+    }
+
+    suspend fun setQuranContinueSurah(value: Boolean) {
+        context.dataStore.edit { it[quranContinueSurahKey] = value }
     }
 
     suspend fun setQuranSpeed(speed: Float) {

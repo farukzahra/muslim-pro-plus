@@ -14,6 +14,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.farukzahra.muslimplus.R
@@ -44,6 +46,7 @@ fun QuranDisplayScreen(onBack: () -> Unit) {
     val settings = ServiceLocator.settings
     val scope = rememberCoroutineScope()
     val modes by settings.quranModes.collectAsState(initial = setOf("ar"))
+    val continueSurah by settings.quranContinueSurah.collectAsState(initial = false)
 
     Scaffold(
         topBar = {
@@ -109,6 +112,29 @@ fun QuranDisplayScreen(onBack: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
             )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = stringResource(R.string.quran_reader_continue_surah))
+                    Text(
+                        text = stringResource(R.string.quran_reader_continue_surah_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                Switch(
+                    checked = continueSurah,
+                    onCheckedChange = { value ->
+                        scope.launch { settings.setQuranContinueSurah(value) }
+                    },
+                    modifier = Modifier.testTag("display_continue_surah"),
+                )
+            }
         }
     }
 }

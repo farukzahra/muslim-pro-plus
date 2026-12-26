@@ -171,6 +171,7 @@ fun QuranReaderScreen(
     val font by viewModel.readerFont.collectAsState()
     val mode by viewModel.readerMode.collectAsState()
     val keepScreenOn by viewModel.keepScreenOn.collectAsState()
+    val continueSurah by viewModel.continueSurah.collectAsState()
     var showOptions by remember { mutableStateOf(false) }
     var showVoices by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -304,7 +305,8 @@ fun QuranReaderScreen(
             if (playback.surah != null) {
                 MiniPlayer(
                     playback = playback,
-                    surahName = state.surah?.nameLatin.orEmpty(),
+                    surahName = playback.surah?.let { ServiceLocator.quran.surah(it)?.nameLatin }
+                        ?: state.surah?.nameLatin.orEmpty(),
                     reciterName = reciter?.reciter ?: stringResource(R.string.audio_unknown_voice),
                     palette = palette,
                     onPrevious = viewModel::previousVerse,
@@ -379,11 +381,13 @@ fun QuranReaderScreen(
             font = font,
             mode = mode,
             keepScreenOn = keepScreenOn,
+            continueSurah = continueSurah,
             modes = modes,
             onTheme = viewModel::setReaderTheme,
             onFont = viewModel::setReaderFont,
             onMode = viewModel::setReaderMode,
             onKeepScreenOn = viewModel::setKeepScreenOn,
+            onContinueSurah = viewModel::setContinueSurah,
             onToggleLayer = viewModel::toggle,
             onAudioSettings = {
                 showOptions = false
@@ -692,11 +696,13 @@ private fun ReaderSettingsSheet(
     font: ReaderFont,
     mode: ReaderMode,
     keepScreenOn: Boolean,
+    continueSurah: Boolean,
     modes: Set<String>,
     onTheme: (ReaderTheme) -> Unit,
     onFont: (ReaderFont) -> Unit,
     onMode: (ReaderMode) -> Unit,
     onKeepScreenOn: (Boolean) -> Unit,
+    onContinueSurah: (Boolean) -> Unit,
     onToggleLayer: (String) -> Unit,
     onAudioSettings: () -> Unit,
     onClose: () -> Unit,
@@ -841,6 +847,31 @@ private fun ReaderSettingsSheet(
                     checked = keepScreenOn,
                     onCheckedChange = onKeepScreenOn,
                     modifier = Modifier.testTag("reader_keep_screen"),
+                )
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.quran_reader_continue_surah),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Text(
+                        text = stringResource(R.string.quran_reader_continue_surah_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                Switch(
+                    checked = continueSurah,
+                    onCheckedChange = onContinueSurah,
+                    modifier = Modifier.testTag("reader_continue_surah"),
                 )
             }
 

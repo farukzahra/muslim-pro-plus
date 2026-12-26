@@ -347,6 +347,12 @@
     <string name="quran_reader_page">صفحة</string>
     <string name="quran_reader_keep_screen">إبقاء الشاشة مضاءة</string>
     <string name="quran_reader_keep_screen_hint">فقط أثناء فتح القارئ. يستهلك بطارية أكثر.</string>
+    <string name="quran_reader_continue_surah">المتابعة إلى السورة التالية</string>
+    <string name="quran_reader_continue_surah_hint">عند انتهاء السورة ينتقل التشغيل تلقائيًا إلى التالية.</string>
+    <string name="quran_continue_download_title">تنزيل السورة التالية؟</string>
+    <string name="quran_continue_download_text">صوت سورة %1$s غير منزّل. هل تريد تنزيله الآن للاستماع دون اتصال؟</string>
+    <string name="quran_continue_download_yes">تنزيل</string>
+    <string name="quran_continue_download_no">ليس الآن</string>
     <string name="quran_reader_layers">طبقات النص</string>
     <string name="quran_audio_previous">الآية السابقة</string>
     <string name="quran_audio_next">الآية التالية</string>

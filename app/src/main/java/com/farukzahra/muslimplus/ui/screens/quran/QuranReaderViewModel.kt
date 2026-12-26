@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.farukzahra.muslimplus.AppLinks
+import com.farukzahra.muslimplus.R
 import com.farukzahra.muslimplus.ServiceLocator
 import com.farukzahra.muslimplus.quran.ContinueReading
 import com.farukzahra.muslimplus.quran.Surah
@@ -112,6 +114,9 @@ class QuranReaderViewModel(
     val keepScreenOn: StateFlow<Boolean> = settings.readerKeepScreenOn
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+    val continueSurah: StateFlow<Boolean> = settings.quranContinueSurah
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     /** Dia local da cidade, para o cronômetro de leitura e o progresso. */
     val readingDay: StateFlow<LocalDate?> = settings.cityId
         .map { id -> LocalDate.now(ZoneId.of(ServiceLocator.cities.byId(id).zoneId)) }
@@ -203,21 +208,30 @@ class QuranReaderViewModel(
     }
 
     /**
-     * Texto do compartilhamento do verso. Usa o arabe e a traducao que esta na
-     * tela, para o texto enviado ser o mesmo que o usuario esta lendo.
+     * Texto do compartilhamento do verso. Copia todas as camadas que estao na
+     * tela (arabe, transliteracao e traducoes, na mesma ordem), a referencia e
+     * a assinatura do app com o link, para o texto colado levar a propaganda.
      */
     fun verseShare(verse: Verse): Pair<String, String>? {
         val surah = _state.value?.surah ?: return null
         val visible = modes.value
-        val translation = SHARE_TRANSLATIONS.firstNotNullOfOrNull { mode ->
-            if (mode in visible) layer(mode, verse) else null
+        val layers = buildList {
+            if ("ar" in visible) add(verse.text)
+            if ("translit" in visible) layer("translit", verse)?.let(::add)
+            for (locale in SHARE_TRANSLATIONS) {
+                if (locale in visible) layer(locale, verse)?.let(::add)
+            }
         }
+        val promo = getApplication<Application>().getString(
+            R.string.share_message,
+            AppLinks.PLAY_URL,
+        )
         val message = VerseShare.message(
             surahName = surah.nameLatin,
             surah = verse.surah,
             ayah = verse.ayah,
-            arabic = verse.text,
-            translation = translation,
+            layers = layers,
+            promo = promo,
         )
         return VerseShare.subject(surah.nameLatin, verse.surah, verse.ayah) to message
     }
@@ -288,6 +302,10 @@ class QuranReaderViewModel(
 
     fun setKeepScreenOn(value: Boolean) {
         viewModelScope.launch { settings.setReaderKeepScreenOn(value) }
+    }
+
+    fun setContinueSurah(value: Boolean) {
+        viewModelScope.launch { settings.setQuranContinueSurah(value) }
     }
 
     /** Soma os segundos que o leitor passou em primeiro plano. */

@@ -196,6 +196,21 @@ compartilhar, no leitor de surata. Feito: árabe + tradução visível + referê
 app, inclusive ChatGPT. Texto isolado em `VerseShare` (teste JVM) e E2E do
 botão/posição/intent no Pixel 6. Instalado local; publicação não solicitada.
 
+Atualizado em 26/12/2026: o texto agora leva **todas** as camadas visíveis na
+tela (árabe, transliteração e traduções, na mesma ordem), a referência e a
+assinatura do app (`share_message`) com o link do Play, para o texto colado
+servir de propaganda.
+
+## Reprodução contínua entre suratas — implementado em 26/12/2026
+
+Pedido do usuário: ao terminar uma surata, continuar na próxima; opção nas
+configurações (padrão desligada) e, se a próxima não estiver baixada, perguntar
+se quer baixar. Feito: preferência `quran_continue_surah`, switch na folha do
+leitor e em Configurações → exibição do Alcorão; o service emenda a próxima
+surata na mesma voz ao receber `STATE_ENDED` e o app mostra o diálogo "Baixar a
+próxima surata?" quando ela não está baixada. Spec/plano em
+`specs|plans/2026-12-26-continuar-proxima-surata.md`; testes JVM e E2E.
+
 ## Ícones da barra inferior — 04/11/2026
 
 Pedido: usar os ícones do Muslim Pro para Alcorão, Qibla e afins. Os arquivos

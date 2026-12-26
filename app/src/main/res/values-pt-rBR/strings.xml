@@ -347,6 +347,12 @@
     <string name="quran_reader_page">Página</string>
     <string name="quran_reader_keep_screen">Manter a tela ligada</string>
     <string name="quran_reader_keep_screen_hint">Só com o leitor aberto. Gasta mais bateria.</string>
+    <string name="quran_reader_continue_surah">Continuar na próxima surata</string>
+    <string name="quran_reader_continue_surah_hint">Ao acabar a surata, segue para a seguinte.</string>
+    <string name="quran_continue_download_title">Baixar a próxima surata?</string>
+    <string name="quran_continue_download_text">O áudio de %1$s não está baixado. Baixar agora para ouvir offline?</string>
+    <string name="quran_continue_download_yes">Baixar</string>
+    <string name="quran_continue_download_no">Agora não</string>
     <string name="quran_reader_layers">Camadas de texto</string>
     <string name="quran_audio_previous">Verso anterior</string>
     <string name="quran_audio_next">Próximo verso</string>
