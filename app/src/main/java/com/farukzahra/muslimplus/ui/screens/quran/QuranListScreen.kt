@@ -19,7 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -234,7 +234,7 @@ private fun ReadTab(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (surah.id in savedSurahs) {
                                 Icon(
-                                    imageVector = Icons.Filled.CheckCircle,
+                                    imageVector = Icons.Filled.CloudDone,
                                     contentDescription = stringResource(
                                         R.string.quran_audio_download_saved,
                                     ),
