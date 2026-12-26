@@ -63,6 +63,20 @@ class QuranAudioLibrary private constructor(private val context: Context, privat
 
     fun refresh() { synchronized(this) { mutableRevision.value++ } }
 
+    /**
+     * Guarda na voz atual a surata que comecou a tocar. Streaming ja resolve o
+     * verso a cada abertura; o download completo deixa a surata disponivel
+     * offline e marcada como baixada. Se ja estiver completa, nao faz nada.
+     */
+    fun keep(reciter: QuranReciter, surah: Surah) {
+        scope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                QuranAudioStore(context, reciter).isSurahSaved(surah.id, surah.verseCount)
+            }
+            if (!saved) download(reciter, listOf(surah))
+        }
+    }
+
     @Synchronized fun cancel() {
         (fetcher as? CancellableFetcher)?.cancelActive()
         job?.cancel()

@@ -70,6 +70,36 @@ class QuranAudioLibraryTest {
         }
     }
 
+    @Test fun keepDownloadsWholeSurahAndOnlyThenCountsAsSaved() = runBlocking {
+        val context = TestContext(ApplicationProvider.getApplicationContext())
+        val voice = QuranReciters.default
+        val surah114 = Surah(114, "An-Nas", "An-Nas", 3)
+        val calls = AtomicInteger()
+        val library = QuranAudioLibrary.createForTest(context, AudioFetcher { _, destination ->
+            calls.incrementAndGet()
+            destination.writeBytes(byteArrayOf(1, 2, 3))
+        })
+        val store = QuranAudioStore(context, voice)
+        try {
+            // Meia surata baixada nao conta como baixada.
+            store.prepareDir(114)
+            store.fileFor(114, 1).writeBytes(byteArrayOf(9))
+            assertFalse(store.isSurahSaved(114, 3))
+
+            library.keep(voice, surah114)
+            withTimeout(5000) {
+                library.progress.first { !it.running && it.done == 3 }
+            }
+            assertTrue(store.isSurahSaved(114, 3))
+            assertEquals(2, calls.get())
+            assertFalse(library.progress.value.failed)
+        } finally {
+            library.cancel()
+            withTimeout(5000) { library.progress.first { !it.running } }
+            context.directory.deleteRecursively()
+        }
+    }
+
     @Test fun deletionIoFailureReturnsFalseAndReleasesWriter() = runBlocking {
         val context = TestContext(ApplicationProvider.getApplicationContext())
         val library = QuranAudioLibrary.createForTest(context, AudioFetcher { _, _ -> error("No network") })

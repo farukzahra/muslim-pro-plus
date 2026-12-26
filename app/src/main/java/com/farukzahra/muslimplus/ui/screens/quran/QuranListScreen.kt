@@ -18,9 +18,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -151,6 +151,7 @@ private fun ReadTab(
     val catalog by viewModel.catalog.collectAsState()
     val continueRef by viewModel.continueRef.collectAsState()
     val bookmarkCounts by viewModel.bookmarkCounts.collectAsState()
+    val savedSurahs by viewModel.savedSurahs.collectAsState()
     val bookmarkTotal by viewModel.bookmarkTotal.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
 
@@ -168,7 +169,7 @@ private fun ReadTab(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 8.dp, top = 8.dp),
+                .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             OutlinedTextField(
@@ -179,32 +180,31 @@ private fun ReadTab(
                 },
                 label = { Text(stringResource(R.string.quran_search)) },
                 singleLine = true,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("quran_search_field"),
             )
+            Spacer(Modifier.width(4.dp))
             IconButton(
                 onClick = onOpenBookmarks,
                 modifier = Modifier.testTag("open_bookmarks"),
             ) {
-                BadgedBox(
-                    badge = {
-                        if (bookmarkTotal > 0) {
-                            Badge { Text(bookmarkTotal.toString()) }
-                        }
+                Icon(
+                    imageVector = BookmarkFilled,
+                    contentDescription = stringResource(R.string.quran_bookmarks_title),
+                    tint = if (bookmarkTotal > 0) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
                     },
-                ) {
-                    Icon(
-                        imageVector = BookmarkFilled,
-                        contentDescription = stringResource(R.string.quran_bookmarks_title),
-                        tint = if (bookmarkTotal > 0) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    )
-                }
+                )
             }
         }
-        LazyColumn(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("quran_list"),
+        ) {
             // Durante a busca o card sai da frente do resultado.
             if (state.isEmptyQuery && ref != null && continueSurah != null) {
                 item(key = "continue") {
@@ -232,6 +232,19 @@ private fun ReadTab(
                     },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (surah.id in savedSurahs) {
+                                Icon(
+                                    imageVector = Icons.Filled.CheckCircle,
+                                    contentDescription = stringResource(
+                                        R.string.quran_audio_download_saved,
+                                    ),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .testTag("surah_downloaded_${surah.id}"),
+                                )
+                                Spacer(Modifier.width(4.dp))
+                            }
                             BookmarkCount(count = bookmarkCounts[surah.id] ?: 0)
                             Text(
                                 text = surah.nameArabic,

@@ -12,17 +12,22 @@ Autorização: pedido explícito do usuário ("tem que colocar uma opção na co
 3. Com a opção ligada, quando a fila da surata termina, o service de áudio monta a
    fila da próxima surata (sura + 1) na mesma voz, começa do versículo 1 e toca.
    Em An-Nas (114) para, porque não há próxima.
-4. Se a próxima surata **não** estiver baixada para a voz atual, o app pergunta
-   "Baixar a próxima surata?" (Baixar / Agora não). O áudio já continua tocando
-   em streaming; "Baixar" dispara o download normal pelo `QuranAudioLibrary`.
-   Se já estiver baixada, continua sem perguntar.
+4. **O áudio ouvido fica guardado por voz.** Ao começar a tocar uma surata (play
+   manual ou avanço automático), o app baixa a surata inteira para a voz atual
+   em segundo plano, sem diálogo. Enquanto o download não termina, a surata
+   não conta como baixada; só com todos os versos salvos ela aparece como
+   baixada (selo na lista de suratas e "Baixado" no leitor). O "Baixar todo o
+   Alcorão" continua em Configurações → áudio e armazenamento.
 
 ## Implementação
 
 - `SettingsRepository`: chave `quran_continue_surah` (padrão `false`).
-- `QuranAutoAdvance`: `nextSurah` puro + `StateFlow` do pedido de download.
-- `QuranPlaybackService`: ouve `STATE_ENDED` e emenda a próxima surata.
-- `MuslimPlusApp`: diálogo global do pedido de download.
+- `QuranAutoAdvance`: `nextSurah` puro.
+- `QuranPlaybackService`: ouve `STATE_ENDED`, emenda a próxima surata e chama
+  `QuranAudioLibrary.keep` para guardar o áudio na voz atual.
+- `QuranAudioLibrary.keep`: baixa a surata inteira se ainda não estiver completa.
+- `QuranViewModel.savedSurahs`: selo de baixada na lista só com todos os versos.
+- `QuranReaderViewModel.onVerseAudio`: chama `keep` ao iniciar a reprodução.
 
 ## Testes
 

@@ -110,16 +110,13 @@ class QuranPlaybackService : MediaSessionService() {
             surah to ServiceLocator.quran.versesOf(nextId)
         } ?: return
         val (surah, verses) = loaded
-        val saved = withContext(Dispatchers.IO) {
-            QuranAudioStore(this@QuranPlaybackService, reciter)
-                .isSurahSaved(surah.id, surah.verseCount)
-        }
         val items = QuranAudioItems.forSurah(this, surah, verses, reciter)
         if (items.isEmpty()) return
         player.setMediaItems(items, 0, 0L)
         player.prepare()
         player.play()
-        if (!saved) QuranAutoAdvance.askDownload(surah.id)
+        // O que esta tocando fica guardado na voz atual, para nao pedir de novo.
+        QuranAudioLibrary.get(this).keep(reciter, surah)
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession

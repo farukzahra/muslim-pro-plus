@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.farukzahra.muslimplus.ServiceLocator
 import com.farukzahra.muslimplus.quran.ContinueReading
 import com.farukzahra.muslimplus.quran.ReadingTime
+import com.farukzahra.muslimplus.quran.audio.QuranAudioLibrary
+import com.farukzahra.muslimplus.quran.audio.QuranAudioStore
+import com.farukzahra.muslimplus.quran.audio.QuranReciters
 import com.farukzahra.muslimplus.quran.SearchResults
 import com.farukzahra.muslimplus.quran.SearchUiState
 import com.farukzahra.muslimplus.quran.Surah
@@ -81,6 +84,26 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     val bookmarkCounts: StateFlow<Map<Int, Int>> = readerState.bookmarks
         .map { refs -> refs.groupingBy { it.surah }.eachCount() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    /**
+     * Suratas completas na voz atual. So entra quando todos os versos estao
+     * salvos; download parcial nao conta como baixada.
+     */
+    val savedSurahs: StateFlow<Set<Int>> = combine(
+        settings.quranReciterId,
+        QuranAudioLibrary.get(getApplication<Application>()).revision,
+        surahs,
+    ) { reciterId, _, list ->
+        withContext(Dispatchers.IO) {
+            val source = QuranReciters.find(reciterId)
+                ?: return@withContext emptySet<Int>()
+            if (list.isEmpty()) return@withContext emptySet<Int>()
+            val store = QuranAudioStore(getApplication<Application>(), source)
+            list.filter { store.isSurahSaved(it.id, it.verseCount) }
+                .map { it.id }
+                .toSet()
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     /**
      * Wizard do Alcorão. `null` só enquanto o DataStore ainda não respondeu;

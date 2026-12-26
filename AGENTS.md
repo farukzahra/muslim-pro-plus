@@ -62,6 +62,9 @@ docs/superpowers/{specs,plans}/
 - Pacote `com.farukzahra.muslimplus` é permanente no Play.
 - Segredos só em `../secrets/`; nunca no repo.
 - Toda task termina com teste verde + commit.
+- Espaçamento entre campo de busca/controles e o conteúdo logo abaixo: no mínimo
+  8dp (o layout usa 12dp). `QuranListSpacingTest` quebra o build se o campo
+  encostar na lista.
 - Toda entrega que gera APK termina com `.\scripts\install-local.ps1` e a saída
   `OK <serial>`; se o hash divergir, o emulador está com build antigo e a task
   não está concluída.

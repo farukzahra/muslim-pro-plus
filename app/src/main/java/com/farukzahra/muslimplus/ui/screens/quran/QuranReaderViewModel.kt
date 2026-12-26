@@ -255,6 +255,7 @@ class QuranReaderViewModel(
         val index = reader.verses.indexOfFirst { it.ayah == verse.ayah }.coerceAtLeast(0)
         val items = QuranAudioItems.forSurah(getApplication(), surah, reader.verses, source)
         audio.play(items, index)
+        library.keep(source, surah)
     }
 
     fun downloadAudio() {

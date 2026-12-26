@@ -349,10 +349,6 @@
     <string name="quran_reader_keep_screen_hint">Only while the reader is open. Uses more battery.</string>
     <string name="quran_reader_continue_surah">Continue to the next surah</string>
     <string name="quran_reader_continue_surah_hint">When the surah ends, playback moves on to the next one.</string>
-    <string name="quran_continue_download_title">Download the next surah?</string>
-    <string name="quran_continue_download_text">The audio for %1$s is not downloaded. Download it now to listen offline?</string>
-    <string name="quran_continue_download_yes">Download</string>
-    <string name="quran_continue_download_no">Not now</string>
     <string name="quran_reader_layers">Text layers</string>
     <string name="quran_audio_previous">Previous verse</string>
     <string name="quran_audio_next">Next verse</string>

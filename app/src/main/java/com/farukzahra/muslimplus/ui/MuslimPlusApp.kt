@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -18,7 +17,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -39,11 +37,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.farukzahra.muslimplus.R
-import com.farukzahra.muslimplus.ServiceLocator
 import com.farukzahra.muslimplus.adhan.AdhanService
-import com.farukzahra.muslimplus.quran.audio.QuranAudioLibrary
-import com.farukzahra.muslimplus.quran.audio.QuranAutoAdvance
-import com.farukzahra.muslimplus.quran.audio.QuranReciters
 import com.farukzahra.muslimplus.ui.nav.Tab
 import com.farukzahra.muslimplus.ui.screens.PlaceholderScreen
 import com.farukzahra.muslimplus.ui.screens.more.MoreScreen
@@ -61,8 +55,6 @@ import com.farukzahra.muslimplus.ui.screens.settings.SettingsScreen
 import com.farukzahra.muslimplus.ui.screens.settings.ThemeScreen
 import com.farukzahra.muslimplus.ui.screens.today.TodayScreen
 import com.farukzahra.muslimplus.update.UpdateCardState
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 
 const val AUDIO_STORAGE_ROUTE = "settings/audio-storage"
 const val ADHAN_ROUTE = "settings/adhan"
@@ -96,9 +88,7 @@ fun MuslimPlusApp(
     val currentRoute = backStack?.destination?.route ?: Tab.TODAY.route
     val showTabs = Tab.entries.any { it.route == currentRoute }
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val adhanPlaying by AdhanService.playing.collectAsState()
-    val pendingDownload by QuranAutoAdvance.downloadPrompt.collectAsState()
 
     Scaffold(
         bottomBar = {
@@ -270,48 +260,6 @@ fun MuslimPlusApp(
                 )
             }
         }
-    }
-
-    pendingDownload?.let { surahId ->
-        val surah = ServiceLocator.quran.surah(surahId)
-        AlertDialog(
-            onDismissRequest = QuranAutoAdvance::dismiss,
-            title = { Text(stringResource(R.string.quran_continue_download_title)) },
-            text = {
-                Text(
-                    stringResource(
-                        R.string.quran_continue_download_text,
-                        surah?.nameLatin ?: surahId.toString(),
-                    ),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        scope.launch {
-                            val reciter = QuranReciters.find(
-                                ServiceLocator.settings.quranReciterId.first(),
-                            )
-                            if (reciter != null && surah != null) {
-                                QuranAudioLibrary.get(context).download(reciter, listOf(surah))
-                            }
-                            QuranAutoAdvance.dismiss()
-                        }
-                    },
-                    modifier = Modifier.testTag("continue_download_yes"),
-                ) {
-                    Text(stringResource(R.string.quran_continue_download_yes))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = QuranAutoAdvance::dismiss,
-                    modifier = Modifier.testTag("continue_download_no"),
-                ) {
-                    Text(stringResource(R.string.quran_continue_download_no))
-                }
-            },
-        )
     }
 }
 }
